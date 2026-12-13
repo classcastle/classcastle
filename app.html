@@ -2333,9 +2333,48 @@
   .settings-section.active {
     display: block;
   }
+
+  .shutdown-banner {
+    background: var(--red);
+    color: #fff;
+    padding: 14px 16px;
+    text-align: center;
+    font-size: 0.92rem;
+    font-weight: 500;
+    line-height: 1.4;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    z-index: 1000;
+  }
+
+  .shutdown-banner a {
+    color: #fff;
+    text-decoration: underline;
+    font-weight: 600;
+  }
+
+  .shutdown-banner a:hover {
+    text-decoration: none;
+  }
+
+  .app-layout {
+    padding-top: 50px;
+  }
+
+  @media (max-width: 780px) {
+    .app-layout {
+      padding-top: 70px;
+    }
+  }
 </style>
 </head>
 <body>
+
+<div class="shutdown-banner">
+  <strong>Classcastle is closing on February 12, 2027.</strong> <a href="/alternatives.html" target="_blank">Export your data and see alternatives →</a>
+</div>
 
 <div class="app-layout">
   <aside class="sidebar" id="sidebar">
@@ -2821,6 +2860,14 @@ Value: 1;https://edge.microsoft.com/extensionstore/acfkgmbemlolnjcnhfokelioeieno
               </svg>
               Experimental Features
             </a>
+            <a class="settings-nav-item" data-section="export" href="#" style="color: var(--red);">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                <polyline points="7 10 12 15 17 10"></polyline>
+                <line x1="12" y1="15" x2="12" y2="3"></line>
+              </svg>
+              Export Data
+            </a>
             <a class="settings-nav-item settings-nav-danger" data-section="danger" href="#">
               <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"></path>
@@ -2977,6 +3024,52 @@ Value: 1;https://edge.microsoft.com/extensionstore/acfkgmbemlolnjcnhfokelioeieno
             </div>
           </div>
 
+          <!-- Export Data Section -->
+          <div class="settings-section" id="settings-section-export">
+            <div class="card" style="border-color: var(--red);">
+              <h2 class="section-title" style="color: var(--red);">Export Your Data</h2>
+              <p style="color: var(--soft); margin-bottom: 16px; line-height: 1.6;">
+                <strong>Classcastle is closing on February 12, 2027.</strong> Export your rooms, templates, shortcuts, and activity logs before the shutdown.
+              </p>
+              <div style="background: var(--tint); padding: 16px; border-radius: 6px; margin-bottom: 20px;">
+                <h3 style="font-size: 1rem; margin: 0 0 8px; color: var(--brand);">What's included in the export:</h3>
+                <ul style="color: var(--soft); margin: 0; padding-left: 20px; font-size: 0.9rem;">
+                  <li>All your rooms (codes, names, descriptions, tags)</li>
+                  <li>Room templates</li>
+                  <li>URL shortcuts</li>
+                  <li>Activity log</li>
+                </ul>
+              </div>
+              <button class="btn btn-primary" id="exportAllDataBtn" style="background: var(--red);">
+                <span class="btn-text">Export All Data (JSON)</span>
+                <span class="loading" style="display: none;"></span>
+              </button>
+              <p style="color: var(--soft); margin-top: 12px; font-size: 0.85rem;">
+                Your data will be downloaded as a JSON file. Keep it safe for your records.
+              </p>
+            </div>
+            <div class="card">
+              <h2 class="section-title">Shutdown Timeline</h2>
+              <div style="display: grid; gap: 16px;">
+                <div style="display: flex; gap: 12px; padding: 12px; background: var(--bg); border-radius: 6px;">
+                  <div style="font-weight: 600; min-width: 120px; color: var(--soft);">Now</div>
+                  <div>Export your data and explore alternatives</div>
+                </div>
+                <div style="display: flex; gap: 12px; padding: 12px; background: var(--bg); border-radius: 6px;">
+                  <div style="font-weight: 600; min-width: 120px; color: var(--soft);">Feb 1, 2027</div>
+                  <div>Final reminder before shutdown</div>
+                </div>
+                <div style="display: flex; gap: 12px; padding: 12px; background: var(--tint); border-radius: 6px; border: 1px solid var(--brand);">
+                  <div style="font-weight: 600; min-width: 120px; color: var(--brand);">Feb 12, 2027</div>
+                  <div style="color: var(--brand); font-weight: 500;">Classcastle permanently closes</div>
+                </div>
+              </div>
+              <div style="margin-top: 20px;">
+                <a href="/alternatives.html" class="btn btn-secondary" target="_blank">View Alternatives →</a>
+              </div>
+            </div>
+          </div>
+
           <!-- Danger Zone Section -->
           <div class="settings-section" id="settings-section-danger">
             <div class="card">
@@ -2985,9 +3078,8 @@ Value: 1;https://edge.microsoft.com/extensionstore/acfkgmbemlolnjcnhfokelioeieno
               
               <div style="margin-bottom: 24px; padding-bottom: 24px; border-bottom: 1px solid var(--line);">
                 <h3 style="font-size: 1rem; margin: 0 0 8px; color: var(--ink);">Data Management</h3>
-                <p style="color: var(--soft); margin-bottom: 12px; font-size: 0.9rem;">Export or import your data.</p>
+                <p style="color: var(--soft); margin-bottom: 12px; font-size: 0.9rem;">Import your data or clear activity logs. Use the Export Data section above to download your data.</p>
                 <div style="display: flex; gap: 12px; flex-wrap: wrap;">
-                  <button class="btn btn-secondary" id="exportAllDataBtn">Export All Data</button>
                   <button class="btn btn-secondary" id="importDataBtn">Import Data</button>
                   <button class="btn btn-secondary" id="clearActivityLogsBtn">Clear Activity Logs</button>
                 </div>
@@ -6869,6 +6961,15 @@ usage/fair dealing.`,
         subscribeToStudents();
         await loadTemplates();
         await loadShortcuts();
+
+        // Show shutdown notification once per session
+        const shutdownNotificationShown = sessionStorage.getItem('shutdown_notification_shown');
+        if (!shutdownNotificationShown) {
+          setTimeout(() => {
+            showNotification('Classcastle is closing on February 12, 2027. Export your data in Settings → Export Data.', 8000);
+            sessionStorage.setItem('shutdown_notification_shown', 'true');
+          }, 2000);
+        }
       } catch (error) {
         console.error('Error loading user data:', error);
         // If user was deleted, sign them out and redirect
@@ -6911,7 +7012,16 @@ usage/fair dealing.`,
       currentUser = session.user;
       updateUserInfo();
       showPage('dashboardPage');
-      loadRooms().catch(error => {
+      loadRooms().then(() => {
+        // Show shutdown notification once per session
+        const shutdownNotificationShown = sessionStorage.getItem('shutdown_notification_shown');
+        if (!shutdownNotificationShown) {
+          setTimeout(() => {
+            showNotification('Classcastle is closing on February 12, 2027. Export your data in Settings → Export Data.', 8000);
+            sessionStorage.setItem('shutdown_notification_shown', 'true');
+          }, 2000);
+        }
+      }).catch(error => {
         console.error('Error loading rooms after sign in:', error);
         if (error.message?.includes('not found') || error.message?.includes('deleted')) {
           SupabaseClient.auth.signOut();

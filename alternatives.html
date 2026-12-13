@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Classcastle Alternatives — Migration Guide</title>
+<meta name="description" content="Classcastle is closing on February 12, 2027. Here are the best alternatives for classroom management and browser control.">
+<link rel="icon" type="image/svg+xml" href="/logo.svg" id="favicon">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FCFCFA; --surface:#fff; --ink:#18221C; --soft:#5E675F; --line:#D9DDD3;
+  --brand:#1F5C3A; --brand-ink:#fff; --tint:#E4F1E6; --board:#17352A; --chalk:#F4D35E;
+  --red:#B23A2E; --amber:#D98E2B;
+  color-scheme:light dark; box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]){--bg:#0F1511;--surface:#18211B;--ink:#EEF2EA;--soft:#9EAA9F;--line:#2A362D;--brand:#4DAA72;--brand-ink:#0F1511;--tint:#1A2B20;--board:#1C4030;--red:#D2503F;--amber:#F0B84D;}
+}
+:root[data-theme="dark"]{--bg:#0F1511;--surface:#18211B;--ink:#EEF2EA;--soft:#9EAA9F;--line:#2A362D;--brand:#4DAA72;--brand-ink:#0F1511;--tint:#1A2B20;--board:#1C4030;--red:#D2503F;--amber:#F0B84D;}
+*{box-sizing:inherit}
+html,body{margin:0;padding:0}
+body{background:var(--bg);color:var(--ink);font:400 1.02rem/1.6 'Instrument Sans',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3{font-family:'Instrument Sans',system-ui,sans-serif;font-weight:400;margin:0;line-height:1.15}
+p{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--brand);outline-offset:3px}
+
+.banner{background:var(--red);color:#fff;padding:14px 16px;text-align:center;font-size:.98rem;font-weight:500;line-height:1.35}
+.banner-cta{display:inline-block;margin-left:14px;padding:7px 14px;background:#fff;color:var(--red);text-decoration:none;font-size:.86rem;font-weight:600;border-radius:4px;transition:opacity .15s}
+.banner-cta:hover{opacity:.9}
+
+.wrap{max-width:1080px;margin:0 auto;padding:0 28px}
+nav{display:flex;align-items:center;justify-content:space-between;max-width:1080px;margin:0 auto;padding:22px 28px}
+.wordmark{display:flex;align-items:center;gap:10px;font:400 1.3rem 'Instrument Sans',system-ui,sans-serif}
+.logo-mark{width:26px;height:26px;display:block}
+.word-accent{color:var(--brand)}
+.nav-cta{font-weight:600;font-size:.92rem;text-decoration:none;padding:8px 2px;border-bottom:2px solid var(--ink)}
+.nav-cta:hover{border-color:var(--brand)}
+
+.hero{padding:60px 0 40px;text-align:center}
+.hero h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
+.hero p{color:var(--soft);font-size:1.1rem;max-width:600px;margin:0 auto 32px}
+
+.timeline{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:32px;margin-bottom:48px}
+.timeline h2{font-size:1.6rem;margin-bottom:24px}
+.timeline-items{display:grid;gap:20px}
+.timeline-item{display:flex;gap:16px;padding:16px;border-left:3px solid var(--line);margin-left:8px}
+.timeline-item.past{border-left-color:var(--brand);opacity:0.6}
+.timeline-item.current{border-left-color:var(--amber);background:var(--tint);border-radius:4px}
+.timeline-date{font-weight:600;font-size:0.9rem;min-width:140px;color:var(--brand)}
+.timeline-item.past .timeline-date{color:var(--soft)}
+.timeline-item.current .timeline-date{color:var(--amber)}
+.timeline-content h3{font-size:1rem;margin-bottom:4px}
+.timeline-content p{color:var(--soft);font-size:0.92rem}
+
+.alternatives{display:grid;gap:32px;margin-bottom:48px}
+.alternative{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:32px;transition:border-color .15s,transform .15s}
+.alternative:hover{border-color:var(--brand);transform:translateY(-2px)}
+.alternative-header{display:flex;justify-content:space-between;align-items:start;margin-bottom:16px}
+.alternative-name{font-size:1.4rem;font-weight:600}
+.alternative-price{background:var(--tint);color:var(--brand);padding:4px 12px;border-radius:4px;font-size:0.85rem;font-weight:600}
+.alternative-desc{color:var(--soft);margin-bottom:20px;line-height:1.6}
+.alternative-features{display:grid;gap:12px;margin-bottom:20px}
+.feature{display:flex;align-items:center;gap:10px;color:var(--soft);font-size:0.95rem}
+.feature svg{width:18px;height:18px;color:var(--brand);flex-shrink:0}
+.alternative-actions{display:flex;gap:12px}
+.btn{padding:12px 24px;border-radius:6px;font-family:'Instrument Sans',sans-serif;font-weight:600;font-size:0.95rem;cursor:pointer;text-decoration:none;display:inline-block;transition:opacity .15s}
+.btn:hover{opacity:0.9}
+.btn-primary{background:var(--brand);color:var(--brand-ink)}
+.btn-secondary{background:var(--bg);color:var(--ink);border:1.5px solid var(--line)}
+
+.export-section{background:var(--board);color:#fff;border-radius:8px;padding:40px;margin-bottom:48px}
+.export-section h2{font-size:1.8rem;margin-bottom:16px}
+.export-section p{color:rgba(255,255,255,0.8);margin-bottom:24px;max-width:600px}
+.export-steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:24px}
+.export-step{background:rgba(255,255,255,0.1);border-radius:6px;padding:20px}
+.export-step h3{font-size:1.1rem;margin-bottom:8px}
+.export-step p{font-size:0.9rem;color:rgba(255,255,255,0.7)}
+
+footer{padding:26px 0 44px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;color:var(--soft);font-size:.85rem;border-top:1px solid var(--line);margin-top:48px}
+footer a{color:var(--soft)}
+
+@media (max-width:780px){
+  .wrap,nav{padding-left:20px;padding-right:20px}
+  .hero{padding:40px 0}
+  .timeline-item{flex-direction:column;gap:8px}
+  .timeline-date{min-width:auto}
+  .alternative-actions{flex-direction:column}
+  .btn{width:100%;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<div class="banner">
+  <p><strong>Classcastle is closing on February 12, 2027</strong></p>
+  <a href="/app.html" class="banner-cta">Export your data now</a>
+</div>
+
+<nav aria-label="Main">
+  <div class="wordmark"><img src="/logo.svg" alt="" class="logo-mark"><span>Class<span class="word-accent">castle</span></span></div>
+  <a class="nav-cta" href="/login.html">Sign in to export data</a>
+</nav>
+
+<main>
+<div class="wrap">
+  <div class="hero">
+    <h1>Classcastle Alternatives</h1>
+    <p>As Classcastle shuts down on February 12, 2027, here are the best alternatives for classroom management and browser control.</p>
+  </div>
+
+  <div class="timeline">
+    <h2>Shutdown Timeline</h2>
+    <div class="timeline-items">
+      <div class="timeline-item past">
+        <div class="timeline-date">December 2026</div>
+        <div class="timeline-content">
+          <h3>Announcement</h3>
+          <p>Shutdown announced to all users</p>
+        </div>
+      </div>
+      <div class="timeline-item current">
+        <div class="timeline-date">January 2027</div>
+        <div class="timeline-content">
+          <h3>Data Export Period</h3>
+          <p>Export your rooms, templates, and shortcuts from the teacher app</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">February 1, 2027</div>
+        <div class="timeline-content">
+          <h3>Final Reminder</h3>
+          <p>Last chance to export data before shutdown</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-date">February 12, 2027</div>
+        <div class="timeline-content">
+          <h3>Service Shutdown</h3>
+          <p>Classcastle permanently closes</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <h2 style="font-size:1.8rem;margin-bottom:32px;">Top Alternatives</h2>
+  <div class="alternatives">
+    <div class="alternative">
+      <div class="alternative-header">
+        <div class="alternative-name">GoGuardian Teacher</div>
+        <div class="alternative-price">Paid</div>
+      </div>
+      <p class="alternative-desc">Comprehensive classroom management with screen monitoring, web filtering, and instant messaging. Popular in K-12 schools.</p>
+      <div class="alternative-features">
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Screen monitoring and control</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Web filtering and blocking</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Teacher-student messaging</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Chromebook and Chrome support</div>
+      </div>
+      <div class="alternative-actions">
+        <a href="https://www.goguardian.com/teacher/" target="_blank" rel="noopener" class="btn btn-primary">Visit GoGuardian</a>
+      </div>
+    </div>
+
+    <div class="alternative">
+      <div class="alternative-header">
+        <div class="alternative-name">Hapara</div>
+        <div class="alternative-price">Paid</div>
+      </div>
+      <p class="alternative-desc">Designed for Google Workspace for Education schools. Integrates with Google Classroom and provides visibility into student work.</p>
+      <div class="alternative-features">
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Google Classroom integration</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Google Docs visibility</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Chromebook management</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Focus mode for students</div>
+      </div>
+      <div class="alternative-actions">
+        <a href="https://hapara.com/" target="_blank" rel="noopener" class="btn btn-primary">Visit Hapara</a>
+      </div>
+    </div>
+
+    <div class="alternative">
+      <div class="alternative-header">
+        <div class="alternative-name">Google Classroom</div>
+        <div class="alternative-price">Free</div>
+      </div>
+      <p class="alternative-desc">If your school uses Google Workspace, Classroom has built-in features for assignment distribution and basic browser control on managed Chromebooks.</p>
+      <div class="alternative-features">
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Free with Google Workspace</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Assignment distribution</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Chromebook policy support</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Integrated with Google Drive</div>
+      </div>
+      <div class="alternative-actions">
+        <a href="https://classroom.google.com" target="_blank" rel="noopener" class="btn btn-primary">Visit Google Classroom</a>
+      </div>
+    </div>
+
+    <div class="alternative">
+      <div class="alternative-header">
+        <div class="alternative-name">LanSchool</div>
+        <div class="alternative-price">Paid</div>
+      </div>
+      <p class="alternative-desc">Enterprise classroom management with screen sharing, blanking, and application monitoring. Works across Windows, Mac, and Chromebooks.</p>
+      <div class="alternative-features">
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Cross-platform support</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Screen sharing and blanking</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Application monitoring</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Testing mode</div>
+      </div>
+      <div class="alternative-actions">
+        <a href="https://www.lanschool.com/" target="_blank" rel="noopener" class="btn btn-primary">Visit LanSchool</a>
+      </div>
+    </div>
+
+    <div class="alternative">
+      <div class="alternative-header">
+        <div class="alternative-name">NetSupport School</div>
+        <div class="alternative-price">Paid</div>
+      </div>
+      <p class="alternative-desc">Comprehensive classroom management with assessment tools, internet control, and collaboration features for IT-managed environments.</p>
+      <div class="alternative-features">
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Assessment and testing tools</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Internet control</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Student collaboration</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Windows, Mac, Chrome, Linux</div>
+      </div>
+      <div class="alternative-actions">
+        <a href="https://www.netsupportschool.com/" target="_blank" rel="noopener" class="btn btn-primary">Visit NetSupport</a>
+      </div>
+    </div>
+
+    <div class="alternative">
+      <div class="alternative-header">
+        <div class="alternative-name">dyknow</div>
+        <div class="alternative-price">Paid</div>
+      </div>
+      <p class="alternative-desc">Classroom management focused on student engagement monitoring. Tracks activity patterns and provides insights for teachers.</p>
+      <div class="alternative-features">
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Engagement analytics</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Activity timeline</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>URL blocking</div>
+        <div class="feature"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>Chromebook support</div>
+      </div>
+      <div class="alternative-actions">
+        <a href="https://www.dyknow.com/" target="_blank" rel="noopener" class="btn btn-primary">Visit dyknow</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="export-section">
+    <h2>Export Your Classcastle Data</h2>
+    <p>Before Classcastle shuts down, export your rooms, templates, shortcuts, and activity logs. This data can help you set up your new classroom management system.</p>
+    <div class="export-steps">
+      <div class="export-step">
+        <h3>1. Sign In</h3>
+        <p>Log into your Classcastle teacher account at classcastle.org</p>
+      </div>
+      <div class="export-step">
+        <h3>2. Go to Settings</h3>
+        <p>Navigate to Settings in the sidebar</p>
+      </div>
+      <div class="export-step">
+        <h3>3. Export Data</h3>
+        <p>Click "Export All Data" to download your data as JSON</p>
+      </div>
+      <div class="export-step">
+        <h3>4. Save Locally</h3>
+        <p>Keep the export file safe for your records</p>
+      </div>
+    </div>
+    <div style="margin-top:24px;">
+      <a href="/app.html" class="btn" style="background:#fff;color:var(--board);">Go to Teacher App to Export</a>
+    </div>
+  </div>
+</div>
+</main>
+
+<div class="wrap">
+  <footer>
+    <span>Classcastle · Made for classrooms</span>
+    <span><a href="/terms.html">Terms</a> · <a href="/privacy.html">Privacy</a></span>
+  </footer>
+</div>
+
+<script>
+function updateFavicon(){
+  document.getElementById('favicon').href = matchMedia('(prefers-color-scheme: dark)').matches ? '/logo-dark.svg' : '/logo.svg';
+}
+updateFavicon();
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', updateFavicon);
+</script>
+</body>
+</html>
