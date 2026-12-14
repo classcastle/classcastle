@@ -45,6 +45,8 @@ nav{display:flex;align-items:center;justify-content:space-between;max-width:1080
 .hero h1{font-size:clamp(2rem,4vw,3rem);margin-bottom:16px}
 .hero p{color:var(--soft);font-size:1.1rem;max-width:600px;margin:0 auto 32px}
 
+video-player{border-radius:8px;overflow:hidden;border:1px solid var(--line);box-shadow:0 4px 12px rgba(0,0,0,0.1)}
+
 .timeline{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:32px;margin-bottom:48px}
 .timeline h2{font-size:1.6rem;margin-bottom:24px}
 .timeline-items{display:grid;gap:20px}
@@ -93,6 +95,7 @@ footer a{color:var(--soft)}
   .btn{width:100%;text-align:center}
 }
 </style>
+<script type="module" src="https://cdn.jsdelivr.net/npm/@videojs/cdn@10.9.0/video-compat.js"></script>
 </head>
 <body>
 
@@ -111,6 +114,14 @@ footer a{color:var(--soft)}
   <div class="hero">
     <h1>Classcastle Alternatives</h1>
     <p>As Classcastle shuts down on February 12, 2027, here are the best alternatives for classroom management and browser control.</p>
+  </div>
+
+  <div style="max-width: 800px; margin: 0 auto 48px;">
+    <video-player>
+      <video-compat-skin style="display: block; width: 100%; aspect-ratio: 16 / 9; --media-controls-before-start: visible;">
+        <video src="/assets/shutdown.mp4" playsinline><a href="https://videojs.org/help">Video player not working?</a></video>
+      </video-compat-skin>
+    </video-player>
   </div>
 
   <div class="timeline">
